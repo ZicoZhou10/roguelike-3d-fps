@@ -5,10 +5,10 @@
   "dataset_file": "data/track3_fps_dataset.jsonl",
   "total_records": 45,
   "records_by_type": {
-    "sft_brief_to_ir": 1,
-    "sft_spec_to_engine": 1,
-    "agentic_playtest_rsi_trajectory": 1,
-    "dpo_preference": 8,
+    "other": 21,
+    "sft_distillation": 6,
+    "agentic_multiturn_rsi": 2,
+    "dpo_rlvr_preference": 6,
     "rlvr_episode": 10
   },
   "version_progression": {

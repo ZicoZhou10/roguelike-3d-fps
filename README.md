@@ -37,10 +37,10 @@ Core systems: dash / crouch-slide / grapple / melee parry, **True Dual-Render 3D
 | Metric | Verified Result |
 | :--- | :--- |
 | **4-Tier Anti-Reward-Hacking Auto-Eval** | **`25 / 25 (100.0 / 100)`** · `3/3` biomes (`100 / 99 / 100`) · `0` QA defects |
-| **Native Rendering & Frame Pacing** | Native `1280×720` @ **`165.8 FPS`** (`6.03 ms` avg, `7.0 ms` p99, `adsBleedCount = 0`) |
+| **Native Rendering & Frame Pacing** | Native `1280×720` @ **`165.8 FPS`** (165 Hz VSync-locked on RTX 3070, `6.03 ms` avg, `7.0 ms` p99, `adsBleedCount = 0`) |
 | **Visual Contrast & Dual-Render PiP Scope** | Min enemy silhouette contrast `delta_l = 36.79` · Optic/FLIR mode diff `0.2515` |
 | **Deterministic Replay & RL Trajectories** | Mulberry32 `1337 === 1337 !== 1338` verified · **`6 / 6` episodes / `1,510` frames (`100% parityOk`)** |
-| **3-Way AB/BA Blind Arena** | **`35.50 / 40` (`8W-0L-0T`, `100%` win rate, BT-Elo `1783.83`)** vs R1 `v9` (`32.50`) & single-shot `v0` (`12.50`) |
+| **3-Way AB/BA Blind Arena** | **`35.50 / 40` (`8W-0L-0T` isolated dual-subagent AB/BA blind arena; see [`blind_arena_summary_r2.md`](track3_roguelike_fps/eval/blind_arena_summary_r2.md))** vs R1 `v9` (`32.50`) & single-shot `v0` (`12.50`) |
 | **Synthetic Training Dataset** | [`track3_fps_dataset.jsonl`](track3_roguelike_fps/data/track3_fps_dataset.jsonl) (**`45` records · `10.61 MB`**, SFT / Agentic RSI / DPO / RLVR) |
 
 ---
