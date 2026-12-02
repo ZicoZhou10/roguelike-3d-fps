@@ -37,7 +37,7 @@
         "l3_visual_health_10": 10.0
       },
       "combat_fps": 165.8,
-      "p99_ms": 6.2,
+      "p99_ms": 7.0,
       "contact_sheet": "runs/v1_systems/eval/contact_gameplay.jpg"
     },
     "v2_playtest_fix": {
@@ -149,7 +149,7 @@
         "l3_visual_health_10": 10.0
       },
       "combat_fps": 165.8,
-      "p99_ms": 6.2,
+      "p99_ms": 7.0,
       "contact_sheet": "runs/v9_saltline_sovereign/eval/contact_gameplay.jpg"
     }
   },
@@ -184,8 +184,8 @@
       "html": "runs/v11_omni_breach/index.html",
       "r1_overall_pass": true,
       "r1_composite_score": 100.0,
-      "combat_fps": 165.4,
-      "p99_ms": 6.2,
+      "combat_fps": 165.8,
+      "p99_ms": 7.0,
       "qa_status": "PASS"
     },
     {
@@ -196,7 +196,7 @@
       "r1_overall_pass": true,
       "r1_composite_score": 99.0,
       "combat_fps": 165.5,
-      "p99_ms": 6.2,
+      "p99_ms": 7.0,
       "qa_status": "PASS"
     },
     {
@@ -207,7 +207,7 @@
       "r1_overall_pass": true,
       "r1_composite_score": 100.0,
       "combat_fps": 165.6,
-      "p99_ms": 6.2,
+      "p99_ms": 7.0,
       "qa_status": "PASS"
     }
   ],
