@@ -68,6 +68,8 @@ roguelike-3d-fps/
 
 ## Reproduction Commands
 
+> Prerequisites: Python 3.10+ (`pip install -r requirements.txt`), plus `Node.js 22+` and local Chrome/Edge (or `CHROME_PATH`) for headless browser playtest evaluation.
+
 ```bash
 # 1. Recompile any biome from Biome-IR v2 (uses --vendor-rel matching output depth; add --standalone for file:/// bundle)
 python track3_roguelike_fps/pipeline/fps_biome_compiler_v2.py \

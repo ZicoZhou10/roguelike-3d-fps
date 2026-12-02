@@ -1,4 +1,3 @@
-import os from 'node:os';
 #!/usr/bin/env node
 /**
  * Real Headless Chrome CDP RL Trajectory Capture & Tick-Exact Replay Verifier.
@@ -8,6 +7,7 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -100,8 +100,27 @@ async function startStaticServer(rootDir) {
   return { server, baseUrl: `http://127.0.0.1:${server.address().port}` };
 }
 
+async function findBrowser() {
+  const cands = [
+    process.env.CHROME_PATH,
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  for (const p of cands) {
+    try { await fs.access(p); return p; } catch {}
+  }
+  throw new Error('Chrome/Edge executable not found. Install Chrome/Edge or set CHROME_PATH.');
+}
+
 async function launchChrome(userDataDir) {
-  const chromePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+  const chromePath = await findBrowser();
   const args = [
     '--headless=new',
     '--remote-debugging-port=0',

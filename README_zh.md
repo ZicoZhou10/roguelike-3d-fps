@@ -47,6 +47,8 @@
 
 ## 复现命令
 
+> 环境依赖：Python 3.10+（`pip install -r requirements.txt`），无头浏览器自动游玩评测另需 `Node.js 22+` 与本地 Chrome/Edge（或设置 `CHROME_PATH`）。
+
 ```bash
 # 1. 从 Biome IR 重新编译战区（--vendor-rel 匹配输出目录层级；加 --standalone 生成双击 file:/// 版本）
 python track3_roguelike_fps/pipeline/fps_biome_compiler_v2.py \
