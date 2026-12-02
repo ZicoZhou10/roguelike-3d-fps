@@ -39,7 +39,7 @@ Core systems: dash / crouch-slide / grapple / melee parry, **True Dual-Render 3D
 | **4-Tier Anti-Reward-Hacking Auto-Eval** | **`25 / 25 (100.0 / 100)`** · `3/3` biomes (`100 / 99 / 100`) · `0` QA defects |
 | **Native Rendering & Frame Pacing** | Native `1280×720` @ **`165.8 FPS`** (165 Hz VSync-locked on RTX 3070, `6.03 ms` avg, `7.0 ms` p99, `adsBleedCount = 0`) |
 | **Visual Contrast & Dual-Render PiP Scope** | Min enemy silhouette contrast `delta_l = 36.79` · Optic/FLIR mode diff `0.2515` |
-| **Deterministic Replay & RL Trajectories** | Mulberry32 `1337 === 1337 !== 1338` verified · **`6 / 6` episodes / `1,510` frames (`100% parityOk`)** |
+| **Deterministic Replay & RL Trajectories** | Mulberry32 `1337 === 1337 !== 1338` + **`6 / 6` 75-tick fixed-step replay parity (`parityOk`)** · **`6` live CDP RL trajectories / `1,510` schema-verified frames** |
 | **3-Way AB/BA Blind Arena** | **`35.50 / 40` (`8W-0L-0T` isolated dual-subagent AB/BA blind arena; see [`blind_arena_summary_r2.md`](track3_roguelike_fps/eval/blind_arena_summary_r2.md))** vs R1 `v9` (`32.50`) & single-shot `v0` (`12.50`) |
 | **Synthetic Training Dataset** | [`track3_fps_dataset.jsonl`](track3_roguelike_fps/data/track3_fps_dataset.jsonl) (**`45` records · `10.61 MB`**, SFT / Agentic RSI / DPO / RLVR; includes negative trajectories and 10 legacy R1 RLVR metadata rows referencing archived iteration paths) |
 
@@ -69,10 +69,10 @@ roguelike-3d-fps/
 ## Reproduction Commands
 
 ```bash
-# 1. Recompile any biome from Biome-IR v2 (add --standalone for file:/// bundle)
+# 1. Recompile any biome from Biome-IR v2 (uses --vendor-rel matching output depth; add --standalone for file:/// bundle)
 python track3_roguelike_fps/pipeline/fps_biome_compiler_v2.py \
   --biome track3_roguelike_fps/pipeline/biomes/omni_breach_3sector.json \
-  --out _tmp_eval/coastal_rebuild.html
+  --out _tmp_eval/coastal_rebuild.html --vendor-rel ../vendor/three
 
 # 2. Run external 4-Tier 3-biome automated playtest evaluation
 python track3_roguelike_fps/eval/run_eval_r2.py \
