@@ -1,0 +1,177 @@
+{
+  "captured": [
+    {
+      "runName": "v11_omni_breach",
+      "biome": "coastal_airbase",
+      "seed": 1337,
+      "frameCount": 255,
+      "durationMs": 12750,
+      "valid": true,
+      "score": 3216,
+      "kills": 9,
+      "relaysDestroyed": 1,
+      "destructiblesBroken": 1,
+      "maxElevationReached": 8.2,
+      "stateHashFinal": "7531bf56",
+      "eventCounts": {
+        "elemental_reaction": 19,
+        "kill": 9,
+        "player_hit": 8,
+        "barrel_detonate": 1,
+        "relay_destroyed": 1,
+        "headshot": 2
+      },
+      "replayCheck": {
+        "hash1": "a3aaf951",
+        "hash2": "a3aaf951",
+        "hashDiff": "6e6c0dd6",
+        "parityOk": true,
+        "simTick": 75
+      },
+      "outPath": "runs/v11_omni_breach/rl_trajectories/traj_seed_1337.jsonl"
+    },
+    {
+      "runName": "v11_omni_breach",
+      "biome": "coastal_airbase",
+      "seed": 2050,
+      "frameCount": 247,
+      "durationMs": 12350,
+      "valid": true,
+      "score": 2650,
+      "kills": 9,
+      "relaysDestroyed": 0,
+      "destructiblesBroken": 3,
+      "maxElevationReached": 8.19,
+      "stateHashFinal": "cfbabd3c",
+      "eventCounts": {
+        "elemental_reaction": 22,
+        "kill": 9,
+        "barrel_detonate": 2,
+        "player_hit": 7,
+        "headshot": 1
+      },
+      "replayCheck": {
+        "hash1": "09e91248",
+        "hash2": "09e91248",
+        "hashDiff": "a8c542d0",
+        "parityOk": true,
+        "simTick": 75
+      },
+      "outPath": "runs/v11_omni_breach/rl_trajectories/traj_seed_2050.jsonl"
+    },
+    {
+      "runName": "v11_biome_reactor",
+      "biome": "emp_reactor_vault",
+      "seed": 1337,
+      "frameCount": 254,
+      "durationMs": 12700,
+      "valid": true,
+      "score": 3694,
+      "kills": 11,
+      "relaysDestroyed": 1,
+      "destructiblesBroken": 0,
+      "maxElevationReached": 20.11,
+      "stateHashFinal": "ab6d937d",
+      "eventCounts": {
+        "elemental_reaction": 35,
+        "kill": 11,
+        "relay_destroyed": 1,
+        "headshot": 1
+      },
+      "replayCheck": {
+        "hash1": "f5bc58d4",
+        "hash2": "f5bc58d4",
+        "hashDiff": "d752f670",
+        "parityOk": true,
+        "simTick": 75
+      },
+      "outPath": "runs/v11_biome_reactor/rl_trajectories/traj_seed_1337.jsonl"
+    },
+    {
+      "runName": "v11_biome_reactor",
+      "biome": "emp_reactor_vault",
+      "seed": 2050,
+      "frameCount": 243,
+      "durationMs": 12150,
+      "valid": true,
+      "score": 4369,
+      "kills": 12,
+      "relaysDestroyed": 1,
+      "destructiblesBroken": 0,
+      "maxElevationReached": 20.22,
+      "stateHashFinal": "28ad4193",
+      "eventCounts": {
+        "elemental_reaction": 37,
+        "kill": 12,
+        "relay_destroyed": 1,
+        "headshot": 2
+      },
+      "replayCheck": {
+        "hash1": "23331c96",
+        "hash2": "23331c96",
+        "hashDiff": "63931f52",
+        "parityOk": true,
+        "simTick": 75
+      },
+      "outPath": "runs/v11_biome_reactor/rl_trajectories/traj_seed_2050.jsonl"
+    },
+    {
+      "runName": "v11_biome_orbital",
+      "biome": "rooftop_uplinks",
+      "seed": 1337,
+      "frameCount": 256,
+      "durationMs": 12800,
+      "valid": true,
+      "score": 255,
+      "kills": 1,
+      "relaysDestroyed": 0,
+      "destructiblesBroken": 2,
+      "maxElevationReached": 31.4,
+      "stateHashFinal": "c5921ef6",
+      "eventCounts": {
+        "elemental_reaction": 6,
+        "player_hit": 24,
+        "barrel_detonate": 1,
+        "kill": 1,
+        "headshot": 1
+      },
+      "replayCheck": {
+        "hash1": "0904e6a1",
+        "hash2": "0904e6a1",
+        "hashDiff": "a2e48163",
+        "parityOk": true,
+        "simTick": 75
+      },
+      "outPath": "runs/v11_biome_orbital/rl_trajectories/traj_seed_1337.jsonl"
+    },
+    {
+      "runName": "v11_biome_orbital",
+      "biome": "rooftop_uplinks",
+      "seed": 2050,
+      "frameCount": 255,
+      "durationMs": 12750,
+      "valid": true,
+      "score": 462,
+      "kills": 2,
+      "relaysDestroyed": 0,
+      "destructiblesBroken": 2,
+      "maxElevationReached": 31.21,
+      "stateHashFinal": "042e0af0",
+      "eventCounts": {
+        "elemental_reaction": 4,
+        "player_hit": 20,
+        "barrel_detonate": 1,
+        "kill": 2,
+        "headshot": 1
+      },
+      "replayCheck": {
+        "hash1": "b3d0a461",
+        "hash2": "b3d0a461",
+        "hashDiff": "c265eaf5",
+        "parityOk": true,
+        "simTick": 75
+      },
+      "outPath": "runs/v11_biome_orbital/rl_trajectories/traj_seed_2050.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "biome": "track3_roguelike_fps\\pipeline\\biomes\\orbital_uplinks.json",
+  "sectors": [
+    "sector_orbital_uplinks"
+  ],
+  "modules": [
+    "prng_replay",
+    "render_postfx",
+    "world_arena",
+    "player_mobility",
+    "weapons_viewmodels",
+    "ai_nav_boss",
+    "combat_reactions_codex",
+    "main_engine"
+  ],
+  "standalone": false,
+  "bytes": 601940,
+  "out": "track3_roguelike_fps\\runs\\v11_biome_orbital\\index.html"
+}

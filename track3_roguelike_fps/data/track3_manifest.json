@@ -1,0 +1,289 @@
+{
+  "track": "track3_roguelike_fps",
+  "game_title": "FORT ZANCUDO: ROGUE BREACH · 桑库多基地：肉鸽突围",
+  "final_showcase_version": "v9_saltline_sovereign",
+  "dataset_file": "data/track3_fps_dataset.jsonl",
+  "total_records": 45,
+  "records_by_type": {
+    "sft_brief_to_ir": 1,
+    "sft_spec_to_engine": 1,
+    "agentic_playtest_rsi_trajectory": 1,
+    "dpo_preference": 8,
+    "rlvr_episode": 10
+  },
+  "version_progression": {
+    "v0_baseline": {
+      "overall_pass": false,
+      "composite_score": 10.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 0.0,
+        "l2_collision_20": 0.0,
+        "l2_arsenal_20": 0.0,
+        "l2_lifecycle_25": 0.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 92.9,
+      "p99_ms": 97.9,
+      "contact_sheet": "runs/v0_baseline/eval/contact_gameplay.jpg"
+    },
+    "v1_systems": {
+      "overall_pass": false,
+      "composite_score": 93.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 13.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 165.8,
+      "p99_ms": 6.2,
+      "contact_sheet": "runs/v1_systems/eval/contact_gameplay.jpg"
+    },
+    "v2_playtest_fix": {
+      "overall_pass": false,
+      "composite_score": 84.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 9.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 162.7,
+      "p99_ms": 12.1,
+      "contact_sheet": "runs/v2_playtest_fix/eval/contact_gameplay.jpg"
+    },
+    "v3_converged": {
+      "overall_pass": true,
+      "composite_score": 100.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 163.9,
+      "p99_ms": 6.4,
+      "contact_sheet": "runs/v3_converged/eval/contact_gameplay.jpg"
+    },
+    "v4_showcase": {
+      "overall_pass": true,
+      "composite_score": 100.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 145.1,
+      "p99_ms": 18.2,
+      "contact_sheet": "runs/v4_showcase/eval/contact_gameplay.jpg"
+    },
+    "v5_saltline_rsi": {
+      "overall_pass": true,
+      "composite_score": 100.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 128.5,
+      "p99_ms": 12.3,
+      "contact_sheet": "runs/v5_saltline_rsi/eval/contact_gameplay.jpg"
+    },
+    "v6_saltline_surpass": {
+      "overall_pass": true,
+      "composite_score": 100.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 107.8,
+      "p99_ms": 18.2,
+      "contact_sheet": "runs/v6_saltline_surpass/eval/contact_gameplay.jpg"
+    },
+    "v7_aaa_masterpiece": {
+      "overall_pass": true,
+      "composite_score": 100.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 65.6,
+      "p99_ms": 18.3,
+      "contact_sheet": "runs/v7_aaa_masterpiece/eval/contact_gameplay.jpg"
+    },
+    "v8_saltline_crowned": {
+      "overall_pass": true,
+      "composite_score": 100.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 111.5,
+      "p99_ms": 17.9,
+      "contact_sheet": "runs/v8_saltline_crowned/eval/contact_gameplay.jpg"
+    },
+    "v9_saltline_sovereign": {
+      "overall_pass": true,
+      "composite_score": 100.0,
+      "score_breakdown": {
+        "l1_runtime_perf_25": 25.0,
+        "l2_collision_20": 20.0,
+        "l2_arsenal_20": 20.0,
+        "l2_lifecycle_25": 25.0,
+        "l3_visual_health_10": 10.0
+      },
+      "combat_fps": 165.8,
+      "p99_ms": 6.2,
+      "contact_sheet": "runs/v9_saltline_sovereign/eval/contact_gameplay.jpg"
+    }
+  },
+  "blind_arena_manifest": "runs/blind_arena/blind_eval.json",
+  "dataset_version": "2.1",
+  "final_showcase_version_r2": "v11_omni_breach",
+  "dataset_bytes": 11128877,
+  "dataset_breakdown": {
+    "sft_distillation": 8,
+    "agentic_multiturn_rsi": 3,
+    "dpo_rlvr_preference": 14,
+    "rlvr_episode": 20
+  },
+  "hygiene_verified": {
+    "pass": true,
+    "record_count": 45,
+    "bytes": 11128877,
+    "paradigm_counts": {
+      "sft_distillation": 8,
+      "agentic_multiturn_rsi": 3,
+      "dpo_rlvr_preference": 14,
+      "rlvr_episode": 20
+    },
+    "disallowed_urls": 0,
+    "base64_js_leaks": 0
+  },
+  "r2_biomes": [
+    {
+      "biome_key": "omni_breach_3sector",
+      "biome_id": "coastal_airbase",
+      "run_dir": "runs/v11_omni_breach/",
+      "html": "runs/v11_omni_breach/index.html",
+      "r1_overall_pass": true,
+      "r1_composite_score": 100.0,
+      "combat_fps": 165.4,
+      "p99_ms": 6.2,
+      "qa_status": "PASS"
+    },
+    {
+      "biome_key": "reactor_vault",
+      "biome_id": "emp_reactor_vault",
+      "run_dir": "runs/v11_biome_reactor/",
+      "html": "runs/v11_biome_reactor/index.html",
+      "r1_overall_pass": true,
+      "r1_composite_score": 99.0,
+      "combat_fps": 165.5,
+      "p99_ms": 6.2,
+      "qa_status": "PASS"
+    },
+    {
+      "biome_key": "orbital_uplinks",
+      "biome_id": "rooftop_uplinks",
+      "run_dir": "runs/v11_biome_orbital/",
+      "html": "runs/v11_biome_orbital/index.html",
+      "r1_overall_pass": true,
+      "r1_composite_score": 100.0,
+      "combat_fps": 165.6,
+      "p99_ms": 6.2,
+      "qa_status": "PASS"
+    }
+  ],
+  "r2_suite_summary": {
+    "targets_count": 3,
+    "distinct_biomes": [
+      "coastal_airbase",
+      "emp_reactor_vault",
+      "rooftop_uplinks"
+    ],
+    "min_pair_diff": 0.116
+  },
+  "fps_rl_trajectories": {
+    "count": 6,
+    "total_frames": 1510,
+    "episodes": [
+      {
+        "id": "track3_r2_fps_rl_trajectory_v11_omni_breach_seed_1337",
+        "run_dir": "runs/v11_omni_breach",
+        "biome": "coastal_airbase",
+        "seed": 1337,
+        "frame_count": 255,
+        "duration_ms": 12750,
+        "replay_parity_ok": true,
+        "trajectory_file": "runs/v11_omni_breach/rl_trajectories/traj_seed_1337.jsonl"
+      },
+      {
+        "id": "track3_r2_fps_rl_trajectory_v11_omni_breach_seed_2050",
+        "run_dir": "runs/v11_omni_breach",
+        "biome": "coastal_airbase",
+        "seed": 2050,
+        "frame_count": 247,
+        "duration_ms": 12350,
+        "replay_parity_ok": true,
+        "trajectory_file": "runs/v11_omni_breach/rl_trajectories/traj_seed_2050.jsonl"
+      },
+      {
+        "id": "track3_r2_fps_rl_trajectory_v11_biome_reactor_seed_1337",
+        "run_dir": "runs/v11_biome_reactor",
+        "biome": "emp_reactor_vault",
+        "seed": 1337,
+        "frame_count": 254,
+        "duration_ms": 12700,
+        "replay_parity_ok": true,
+        "trajectory_file": "runs/v11_biome_reactor/rl_trajectories/traj_seed_1337.jsonl"
+      },
+      {
+        "id": "track3_r2_fps_rl_trajectory_v11_biome_reactor_seed_2050",
+        "run_dir": "runs/v11_biome_reactor",
+        "biome": "emp_reactor_vault",
+        "seed": 2050,
+        "frame_count": 243,
+        "duration_ms": 12150,
+        "replay_parity_ok": true,
+        "trajectory_file": "runs/v11_biome_reactor/rl_trajectories/traj_seed_2050.jsonl"
+      },
+      {
+        "id": "track3_r2_fps_rl_trajectory_v11_biome_orbital_seed_1337",
+        "run_dir": "runs/v11_biome_orbital",
+        "biome": "rooftop_uplinks",
+        "seed": 1337,
+        "frame_count": 256,
+        "duration_ms": 12800,
+        "replay_parity_ok": true,
+        "trajectory_file": "runs/v11_biome_orbital/rl_trajectories/traj_seed_1337.jsonl"
+      },
+      {
+        "id": "track3_r2_fps_rl_trajectory_v11_biome_orbital_seed_2050",
+        "run_dir": "runs/v11_biome_orbital",
+        "biome": "rooftop_uplinks",
+        "seed": 2050,
+        "frame_count": 255,
+        "duration_ms": 12750,
+        "replay_parity_ok": true,
+        "trajectory_file": "runs/v11_biome_orbital/rl_trajectories/traj_seed_2050.jsonl"
+      }
+    ]
+  }
+}

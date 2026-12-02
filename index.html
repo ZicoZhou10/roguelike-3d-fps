@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roguelike 3D FPS — 3-Biome WebGL2 Launcher</title>
+  <style>
+    :root {
+      --bg: #090c12;
+      --panel: #111722;
+      --border: rgba(255,255,255,0.1);
+      --accent: #f97316;
+      --accent-soft: rgba(249,115,22,0.14);
+      --cyan: #38bdf8;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 0%, rgba(249,115,22,0.16), transparent 42%),
+                  radial-gradient(circle at 85% 12%, rgba(56,189,248,0.13), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 24px 48px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 700px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .pill strong { color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249,115,22,0.5);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.45);
+    }
+    .card.featured {
+      border-color: rgba(249,115,22,0.42);
+    }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #06080d;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(9,12,18,0.82);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--cyan);
+    }
+    .card.featured .tag {
+      background: var(--accent);
+      border-color: transparent;
+      color: #0b0d12;
+    }
+    .body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .body h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .body p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      flex: 1;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0d12;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.11); }
+    footer {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">BIOME-IR V2 · 100% PROCEDURAL WEBGL2 ENGINE</div>
+        <h1>Roguelike 3D FPS — Live Browser Launcher</h1>
+        <p class="sub">Single modular 8-file JS engine compiling 3 distinct vertical biomes with Dual-Render 3D PiP FLIR/NVG sniper optics, destructible cover, conductive puddles, A* squad AI, and multi-weakpoint gunship bosses.</p>
+      </div>
+      <div class="stats">
+        <span class="pill"><strong>165.8 FPS</strong> · 1280×720</span>
+        <span class="pill"><strong>0</strong> External Assets</span>
+        <span class="pill"><strong>WASD</strong> Move · <strong>Q/E/F/V</strong> Abilities · <strong>RMB/T</strong> PiP Scope</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <article class="card featured">
+        <div class="thumb-wrap">
+          <img src="track3_roguelike_fps/runs/v11_omni_breach/eval_r1/shot_02_m4_combat.png" alt="Coastal Airbase Flagship Biome" />
+          <span class="tag">Flagship Biome</span>
+        </div>
+        <div class="body">
+          <h2>Coastal Airbase · 桑库多基地</h2>
+          <p>Storm-dusk tarmac with wet mirror puddles &amp; EMP chain reactions, hangars, grapple towers, and the 4-weakpoint Valkyrie Gunship Boss.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="track3_roguelike_fps/runs/v11_omni_breach/index.html">Play in Browser</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb-wrap">
+          <img src="track3_roguelike_fps/runs/v11_biome_reactor/eval_r1/shot_01_title_overview.png" alt="EMP Reactor Vault Biome" />
+          <span class="tag">Biome 02</span>
+        </div>
+        <div class="body">
+          <h2>EMP Reactor Vault · 深渊反应堆</h2>
+          <p>Enclosed underground reactor bay featuring elevated industrial catwalks, conductive cryo-coolant channels, and cyclic laser tripwires.</p>
+          <div class="actions">
+            <a class="btn btn-secondary" href="track3_roguelike_fps/runs/v11_biome_reactor/index.html">Play in Browser</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb-wrap">
+          <img src="track3_roguelike_fps/runs/v11_biome_orbital/eval_r1/shot_01_title_overview.png" alt="Orbital Uplinks Biome" />
+          <span class="tag">Biome 03</span>
+        </div>
+        <div class="body">
+          <h2>Orbital Uplinks · 极光天际</h2>
+          <p>18m cliffside helipad beneath an aurora storm sky with 4-way jump pads, sniper grapple towers, and high-altitude relay objectives.</p>
+          <div class="actions">
+            <a class="btn btn-secondary" href="track3_roguelike_fps/runs/v11_biome_orbital/index.html">Play in Browser</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Controls: Click canvas to lock mouse · 1–4 Switch Weapons · R Reload · Space Jump · Shift/C Slide · Q Dash · E Grapple · F EMP · V Parry · T FLIR Optics</span>
+      <span><a href="https://github.com/ZicoZhou10/roguelike-3d-fps">GitHub Repository →</a></span>
+    </footer>
+  </div>
+</body>
+</html>

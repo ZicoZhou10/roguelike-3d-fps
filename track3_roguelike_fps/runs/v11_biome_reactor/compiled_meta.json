@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "biome": "track3_roguelike_fps\\pipeline\\biomes\\reactor_vault.json",
+  "sectors": [
+    "sector_reactor_vault"
+  ],
+  "modules": [
+    "prng_replay",
+    "render_postfx",
+    "world_arena",
+    "player_mobility",
+    "weapons_viewmodels",
+    "ai_nav_boss",
+    "combat_reactions_codex",
+    "main_engine"
+  ],
+  "standalone": false,
+  "bytes": 603501,
+  "out": "track3_roguelike_fps\\runs\\v11_biome_reactor\\index.html"
+}

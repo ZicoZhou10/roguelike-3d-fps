@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "biome": "track3_roguelike_fps\\pipeline\\biomes\\omni_breach_3sector.json",
+  "sectors": [
+    "sector_1_airbase",
+    "sector_2_reactor",
+    "sector_3_uplinks"
+  ],
+  "modules": [
+    "prng_replay",
+    "render_postfx",
+    "world_arena",
+    "player_mobility",
+    "weapons_viewmodels",
+    "ai_nav_boss",
+    "combat_reactions_codex",
+    "main_engine"
+  ],
+  "standalone": false,
+  "bytes": 617163,
+  "out": "track3_roguelike_fps\\runs\\v11_omni_breach\\index.html"
+}

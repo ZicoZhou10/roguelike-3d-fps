@@ -1,0 +1,338 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "id": "orbital_uplinks",
+    "title": "极光天际：轨道上行站 · 崖顶突围",
+    "subtitle": "ORBITAL UPLINKS // 18M 高空崖顶停机坪立体战区",
+    "theme": "High-Altitude Ion-Aurora Cliffside Rooftop Helipad & Orbital Dish Uplink Array",
+    "biome_id": "rooftop_uplinks",
+    "default_seed": 4099,
+    "version": "10.0.0",
+    "description": "18m 崖顶高空轨道停机坪（极光雷暴天穹 · 四向弹射跳板 · 高空钩爪塔台）<br/>立体跳板 / 钩爪狙击制高点 / 轨道碟阵与导电雷暴积水"
+  },
+  "aesthetic": {
+    "lighting_mood": "high_altitude_aurora_cyan_storm",
+    "sky_palette": {
+      "zenith": "0x04121e",
+      "mid_sky": "0x175c78",
+      "horizon": "0x249ec8",
+      "sun_glow": "0x38bdf8",
+      "sunset_bright": "0x7dd3fc",
+      "fog": "0x0f2c3f"
+    },
+    "sun_elevation_deg": 28.0,
+    "sun_azimuth_deg": 48.0,
+    "fog_density": 0.0040,
+    "weather": {
+      "rain_enabled": true,
+      "rain_count": 900,
+      "splash_count": 75,
+      "lightning_enabled": true,
+      "wind_slant": [0.24, -0.10]
+    },
+    "postprocessing": {
+      "use_bloom": true,
+      "pre_bloom_hdr_sanitizer": true,
+      "bloom_threshold": 0.96,
+      "bloom_strength": 0.35,
+      "max_hdr_luminance": 5.5,
+      "ssao_enabled": true,
+      "ssao_strength": 0.50,
+      "ssr_enabled": true,
+      "ssr_strength": 0.70,
+      "godrays_enabled": true,
+      "godrays_strength": 0.24
+    },
+    "cliff_palette": {
+      "low_hex": "0x365b73",
+      "high_hex": "0x1b374a",
+      "ocean_enabled": true,
+      "ocean_hex": "0x083344"
+    }
+  },
+  "sectors": [
+    {
+      "id": "sector_orbital_uplinks",
+      "sector_num": 1,
+      "name": "崖顶停机坪与轨道上行站",
+      "biome_archetype": "rooftop_uplinks",
+      "bounds": {
+        "min_x": -40,
+        "max_x": 40,
+        "min_z": -40,
+        "max_z": 40,
+        "floor_y": 18.0,
+        "ceiling_y": null,
+        "wall_height": 4.2
+      },
+      "player_spawn": [0, 18.0, 30],
+      "atmosphere_override": {
+        "fog_color": "0x0f2c3f",
+        "fog_density": 0.0040,
+        "ambient_color": "0x4d9ec0",
+        "ground_color": "0x1b2f45",
+        "key_light_color": "0x86c4f0",
+        "key_light_intensity": 2.40,
+        "indoor_enclosed": false
+      },
+      "obstacles": [
+        { "id": "orb_tower_w", "kind": "tower_deck", "center": [-26, 21.5, 0], "size": [7.5, 7.0, 7.5], "collidable": true, "walkable_top": true, "color": "0x475569" },
+        { "id": "orb_tower_e", "kind": "tower_deck", "center": [26, 21.5, 0], "size": [7.5, 7.0, 7.5], "collidable": true, "walkable_top": true, "color": "0x475569" },
+        { "id": "orb_dish_pedestal", "kind": "tower_deck", "center": [0, 23.25, -26], "size": [14.0, 10.5, 10.0], "collidable": true, "walkable_top": true, "color": "0x334155" },
+        { "id": "orb_cover_w", "kind": "container", "center": [-12, 19.5, 12], "size": [5.8, 3.0, 2.4], "collidable": true, "walkable_top": true, "color": "0x1d4ed8", "label": "ORB-LINK 01" },
+        { "id": "orb_cover_e", "kind": "container", "center": [12, 19.5, 12], "size": [5.8, 3.0, 2.4], "collidable": true, "walkable_top": true, "color": "0x0f766e", "label": "ORB-LINK 02" }
+      ],
+      "platforms": [
+        { "id": "orb_helipad_deck", "kind": "helipad", "min_x": -14, "max_x": 14, "min_z": -14, "max_z": 14, "top_y": 18.2, "thickness": 0.2, "guardrails": false, "color": "0x334155" },
+        { "id": "orb_dish_bridge", "kind": "bridge", "min_x": -18, "max_x": 18, "min_z": -24, "max_z": -18, "top_y": 24.5, "thickness": 0.4, "guardrails": true, "color": "0x475569" }
+      ],
+      "ramps": [
+        { "id": "orb_ramp_w", "kind": "ramp", "min_x": -22.25, "max_x": -14.0, "min_z": -2.0, "max_z": 2.0, "axis": "x", "dir": -1, "y0": 18.0, "y1": 25.0, "thickness": 0.35, "color": "0x475569" },
+        { "id": "orb_ramp_e", "kind": "ramp", "min_x": 14.0, "max_x": 22.25, "min_z": -2.0, "max_z": 2.0, "axis": "x", "dir": 1, "y0": 18.0, "y1": 25.0, "thickness": 0.35, "color": "0x475569" }
+      ],
+      "jump_pads": [
+        { "id": "orb_pad_sw", "pos": [-22, 18.0, 22], "radius": 1.8, "boost_vy": 16.5, "boost_forward": 3.5, "color": "0x38bdf8" },
+        { "id": "orb_pad_se", "pos": [22, 18.0, 22], "radius": 1.8, "boost_vy": 16.5, "boost_forward": 3.5, "color": "0x38bdf8" },
+        { "id": "orb_pad_nw", "pos": [-16, 18.0, -14], "radius": 1.8, "boost_vy": 16.5, "boost_forward": 2.5, "color": "0xfbbf24" },
+        { "id": "orb_pad_ne", "pos": [16, 18.0, -14], "radius": 1.8, "boost_vy": 16.5, "boost_forward": 2.5, "color": "0xfbbf24" }
+      ],
+      "grapple_anchors": [
+        { "id": "orb_grp_tw", "pos": [-26, 28.0, 0], "label": "西狙击塔", "range_max": 38 },
+        { "id": "orb_grp_te", "pos": [26, 28.0, 0], "label": "东狙击塔", "range_max": 38 },
+        { "id": "orb_grp_dish_w", "pos": [-12, 31.0, -26], "label": "上行碟西", "range_max": 38 },
+        { "id": "orb_grp_dish_e", "pos": [12, 31.0, -26], "label": "上行碟东", "range_max": 38 },
+        { "id": "orb_grp_cen_l", "pos": [-6, 29.5, 0], "label": "航标悬臂左", "range_max": 38 },
+        { "id": "orb_grp_cen_r", "pos": [6, 29.5, 0], "label": "航标悬臂右", "range_max": 38 }
+      ],
+      "destructibles": [
+        { "id": "orb_bar_1", "kind": "concrete_barrier", "pos": [-7.5, 18.68, 20], "size": [2.2, 1.35, 0.9], "hp": 110, "color": "0x6c7582" },
+        { "id": "orb_bar_2", "kind": "concrete_barrier", "pos": [7.5, 18.68, 20], "size": [2.2, 1.35, 0.9], "hp": 110, "color": "0x6c7582" },
+        { "id": "orb_glass_1", "kind": "hangar_glass", "pos": [0, 19.4, -10.5], "size": [5.0, 2.4, 0.12], "hp": 25, "color": "0x7dd3fc" },
+        { "id": "orb_can_1", "kind": "explosive_canister", "pos": [-4.2, 18.0, 17.5], "size": [0.84, 1.24, 0.84], "hp": 35, "blast_radius": 7.5, "blast_damage": 145, "element": "fire" },
+        { "id": "orb_can_2", "kind": "plasma_canister", "pos": [4.5, 18.0, 16.5], "size": [0.84, 1.24, 0.84], "hp": 35, "blast_radius": 7.5, "blast_damage": 95, "element": "plasma" },
+        { "id": "orb_can_3", "kind": "cryo_canister", "pos": [0, 18.2, -6.0], "size": [0.84, 1.24, 0.84], "hp": 30, "blast_radius": 6.8, "blast_damage": 65, "element": "cryo" },
+        { "id": "orb_can_4", "kind": "explosive_canister", "pos": [-9.5, 18.2, -4.0], "size": [0.84, 1.24, 0.84], "hp": 35, "blast_radius": 7.5, "blast_damage": 145, "element": "fire" },
+        { "id": "orb_can_5", "kind": "plasma_canister", "pos": [9.5, 18.2, -4.0], "size": [0.84, 1.24, 0.84], "hp": 35, "blast_radius": 7.5, "blast_damage": 95, "element": "plasma" }
+      ],
+      "puddles": [
+        { "id": "orb_pud_1", "shape": "ellipse", "x": -7.5, "z": 16.5, "y": 18.0, "rx": 4.8, "rz": 4.2, "roughness": 0.03, "conductive": true },
+        { "id": "orb_pud_2", "shape": "ellipse", "x": 7.5, "z": 16.5, "y": 18.0, "rx": 4.8, "rz": 4.2, "roughness": 0.03, "conductive": true },
+        { "id": "orb_pud_3", "shape": "ellipse", "x": 0.0, "z": 22.0, "y": 18.0, "rx": 4.6, "rz": 3.8, "roughness": 0.03, "conductive": true }
+      ],
+      "hazards": [],
+      "relays": [
+        { "id": "orb_relay_sw", "name": "停机坪西上行", "pos": [-20, 18.0, 16], "hp": 90 },
+        { "id": "orb_relay_se", "name": "停机坪东上行", "pos": [20, 18.0, 16], "hp": 90 },
+        { "id": "orb_relay_tw", "name": "西塔台高空上行", "pos": [-26, 25.0, 0], "hp": 100 }
+      ],
+      "pickups": [
+        { "id": "orb_med_w", "kind": "medkit", "pos": [-18, 18.0, 26], "amount": 50, "respawn_sec": 14 },
+        { "id": "orb_med_e", "kind": "medkit", "pos": [18, 18.0, -10], "amount": 50, "respawn_sec": 14 },
+        { "id": "orb_ammo_w", "kind": "ammo", "pos": [-18, 18.0, -10], "amount": 1, "respawn_sec": 12 },
+        { "id": "orb_ammo_e", "kind": "ammo", "pos": [18, 18.0, 26], "amount": 1, "respawn_sec": 12 }
+      ],
+      "extraction_gate": {
+        "id": "orb_gate_exit",
+        "target_sector_id": null,
+        "pos": [0, 18.0, -34],
+        "radius": 3.2,
+        "unlock_rule": "always_open"
+      }
+    }
+  ],
+  "player": {
+    "radius": 0.48,
+    "height": 1.78,
+    "eye_height": 1.62,
+    "crouch_height": 1.02,
+    "walk_speed": 8.6,
+    "sprint_speed": 12.8,
+    "slide_speed": 17.5,
+    "slide_duration": 0.62,
+    "dash_speed": 26.0,
+    "dash_duration": 0.18,
+    "dash_cooldown": 2.4,
+    "grapple_speed": 28.0,
+    "grapple_range": 38.0,
+    "tactical_cooldown": 9.0,
+    "parry_window": 0.26,
+    "parry_cooldown": 0.60,
+    "jump_velocity": 7.6,
+    "gravity": 21.0,
+    "max_hp": 150,
+    "max_shield": 85,
+    "shield_regen_delay": 2.4,
+    "shield_regen_rate": 28.0,
+    "max_pitch_rad": 1.44,
+    "mouse_sens": 0.0022
+  },
+  "weapons": [
+    {
+      "slot": 1,
+      "id": "m4a1",
+      "name": "M4A1 步枪",
+      "fire_mode": "auto",
+      "damage": 33,
+      "headshot_mult": 2.0,
+      "rpm": 680,
+      "mag_size": 36,
+      "reserve_max": 180,
+      "reload_sec": 1.05,
+      "pellets": 1,
+      "spread_deg": 0.010,
+      "recoil_kick": 0.017,
+      "ads_fov": 56,
+      "projectile_type": "hitscan",
+      "color": "0xffc857",
+      "muzzle_pos": [0.165, -0.143, -1.48],
+      "element_default": "kinetic",
+      "pip_scope_supported": false,
+      "attachments_supported": ["mod_suppressor", "mod_drum_mag", "mod_cryo_coils", "mod_thermal_shroud", "mod_laser_sight"]
+    },
+    {
+      "slot": 2,
+      "id": "m870",
+      "name": "M870 霰弹",
+      "fire_mode": "pump",
+      "damage": 17,
+      "headshot_mult": 1.7,
+      "rpm": 96,
+      "mag_size": 8,
+      "reserve_max": 48,
+      "reload_sec": 1.55,
+      "pellets": 8,
+      "spread_deg": 0.065,
+      "recoil_kick": 0.066,
+      "ads_fov": 62,
+      "projectile_type": "hitscan",
+      "color": "0xff9f43",
+      "muzzle_pos": [0.165, -0.129, -1.52],
+      "element_default": "kinetic",
+      "pip_scope_supported": false,
+      "attachments_supported": ["mod_suppressor", "mod_drum_mag", "mod_cryo_coils", "mod_thermal_shroud", "mod_laser_sight"]
+    },
+    {
+      "slot": 3,
+      "id": "rail_awp",
+      "name": "电磁狙击枪",
+      "fire_mode": "bolt",
+      "damage": 125,
+      "headshot_mult": 2.5,
+      "rpm": 60,
+      "mag_size": 5,
+      "reserve_max": 30,
+      "reload_sec": 1.75,
+      "pellets": 1,
+      "spread_deg": 0.001,
+      "recoil_kick": 0.082,
+      "ads_fov": 46,
+      "projectile_type": "rail",
+      "color": "0x38bdf8",
+      "muzzle_pos": [0.165, -0.130, -1.57],
+      "element_default": "arc",
+      "pip_scope_supported": true,
+      "attachments_supported": ["mod_suppressor", "mod_drum_mag", "mod_cryo_coils", "mod_thermal_shroud", "mod_laser_sight"]
+    },
+    {
+      "slot": 4,
+      "id": "m32_gl",
+      "name": "M32 榴弹",
+      "fire_mode": "launcher",
+      "damage": 145,
+      "headshot_mult": 1.2,
+      "rpm": 88,
+      "mag_size": 6,
+      "reserve_max": 24,
+      "reload_sec": 1.85,
+      "pellets": 1,
+      "spread_deg": 0.01,
+      "recoil_kick": 0.070,
+      "ads_fov": 60,
+      "projectile_type": "grenade",
+      "splash_radius": 6.8,
+      "color": "0xf97316",
+      "muzzle_pos": [0.165, -0.130, -1.36],
+      "element_default": "fire",
+      "pip_scope_supported": false,
+      "attachments_supported": ["mod_suppressor", "mod_drum_mag", "mod_cryo_coils", "mod_thermal_shroud", "mod_laser_sight"]
+    }
+  ],
+  "weapon_mods": [
+    { "id": "mod_suppressor", "name": "消音制动器", "slot_target": "all", "attach_point": "muzzle", "mesh_kind": "fluted_suppressor", "stat_deltas": { "recoilMult": 0.85 }, "element_override": null },
+    { "id": "mod_drum_mag", "name": "扩容弹鼓", "slot_target": "all", "attach_point": "mag", "mesh_kind": "drum_mag", "stat_deltas": { "magMult": 0.35 }, "element_override": null },
+    { "id": "mod_cryo_coils", "name": "液氮电磁线圈", "slot_target": "all", "attach_point": "barrel", "mesh_kind": "cryo_coils", "stat_deltas": { "cryoRounds": true }, "element_override": "cryo" },
+    { "id": "mod_thermal_shroud", "name": "热能散热护罩", "slot_target": "all", "attach_point": "barrel", "mesh_kind": "thermal_shroud", "stat_deltas": { "damageMult": 0.15 }, "element_override": "fire" },
+    { "id": "mod_laser_sight", "name": "战术激光指示", "slot_target": "all", "attach_point": "underbarrel", "mesh_kind": "peq_laser", "stat_deltas": { "spreadMult": 0.80 }, "element_override": null }
+  ],
+  "enemies": [
+    { "id": "trooper", "name": "轨道空降兵", "is_boss": false, "role": "suppress", "hp": 105, "speed": 4.4, "radius": 0.55, "height": 1.92, "hover_altitude": 0, "damage": 3, "fire_interval_sec": 2.35, "score_value": 150 },
+    { "id": "hound", "name": "磁轨猎犬", "is_boss": false, "role": "flank", "hp": 90, "speed": 7.4, "radius": 0.62, "height": 1.05, "hover_altitude": 0, "damage": 4, "fire_interval_sec": 2.00, "score_value": 180 },
+    { "id": "drone", "name": "轨道侦察机", "is_boss": false, "role": "spot_shield", "hp": 82, "speed": 6.4, "radius": 0.58, "height": 1.1, "hover_altitude": 2.45, "damage": 3, "fire_interval_sec": 2.15, "score_value": 200 },
+    { "id": "juggernaut", "name": "高空盾卫", "is_boss": false, "role": "breach", "hp": 195, "speed": 2.9, "radius": 0.78, "height": 2.28, "hover_altitude": 0, "damage": 10, "fire_interval_sec": 2.25, "score_value": 380 },
+    {
+      "id": "valkyrie_boss",
+      "name": "女武神武装直升机",
+      "is_boss": true,
+      "role": "boss",
+      "hp": 680,
+      "speed": 4.5,
+      "radius": 3.8,
+      "height": 4.4,
+      "hover_altitude": 7.5,
+      "damage": 10,
+      "fire_interval_sec": 1.95,
+      "score_value": 1800,
+      "weakpoints": [
+        { "id": "left_pod", "name": "左翼火箭巢", "hp_ratio": 0.14, "offset": [-3.32, -0.44, 0.78], "radius": 0.85, "disables_attack": "rocket_left" },
+        { "id": "right_pod", "name": "右翼火箭巢", "hp_ratio": 0.14, "offset": [3.32, -0.44, 0.78], "radius": 0.85, "disables_attack": "rocket_right" },
+        { "id": "chin_turret", "name": "机鼻转管机炮", "hp_ratio": 0.13, "offset": [0.0, -1.08, 3.65], "radius": 0.80, "disables_attack": "chin_burst" },
+        { "id": "rotor_core", "name": "主旋翼涡轴核心", "hp_ratio": 0.17, "offset": [0.0, 1.66, 0.20], "radius": 0.95, "disables_attack": "overdrive_rate" }
+      ]
+    }
+  ],
+  "perks": [
+    { "id": "chain_lightning", "name": "连锁雷暴暴击", "rarity": "legendary", "description": "爆头暴击释放链式电弧，对附近 2 名敌人造成 65% 伤害并导电积水。", "stat_key": "chainLightning", "delta_or_flag": true, "deltas": [{ "txt": "链式电弧 x2", "tone": "cyan" }, { "txt": "溅射 65%", "tone": "amber" }], "element_tag": "arc" },
+    { "id": "vampiric_nanites", "name": "纳米汲血协议", "rarity": "epic", "description": "每次击杀敌人恢复 +18 生命与 +15 战术护盾。", "stat_key": "healOnKill", "delta_or_flag": 18, "deltas": [{ "txt": "击杀回血 +18", "tone": "green" }, { "txt": "回盾 +15", "tone": "cyan" }] },
+    { "id": "double_tap_pellets", "name": "双倍破片弹丸", "rarity": "epic", "description": "霰弹枪弹丸 +4 颗，全武器伤害提升 +18%，解锁热能散热护罩。", "stat_key": "extraPellets", "delta_or_flag": 4, "deltas": [{ "txt": "弹丸 +4", "tone": "purple" }, { "txt": "全伤害 +18%", "tone": "amber" }], "mod_unlock": "mod_thermal_shroud" },
+    { "id": "explosive_headshots", "name": "热能爆头冲击", "rarity": "legendary", "description": "精准爆头触发 4.8m 热能冲击波，引爆周围敌人与油桶，解锁热能散热护罩。", "stat_key": "explosiveHeadshots", "delta_or_flag": true, "deltas": [{ "txt": "爆头 4.8m 爆破", "tone": "amber" }, { "txt": "引爆油桶", "tone": "amber" }], "mod_unlock": "mod_thermal_shroud", "element_tag": "fire" },
+    { "id": "overclocked_mag", "name": "超频扩容弹匣", "rarity": "rare", "description": "全武器弹匣容量 +60%，换弹速度提升 +40%，解锁 3D 扩容弹鼓。", "stat_key": "magMult", "delta_or_flag": 0.6, "deltas": [{ "txt": "弹匣 +60%", "tone": "cyan" }, { "txt": "换弹 +40%", "tone": "green" }], "mod_unlock": "mod_drum_mag" },
+    { "id": "jetpack_double_jump", "name": "喷气二段推进", "rarity": "epic", "description": "解锁三段喷气推进，冲刺与滑铲移速 +15%。", "stat_key": "doubleJump", "delta_or_flag": true, "deltas": [{ "txt": "推进跳 +1", "tone": "purple" }, { "txt": "移速 +15%", "tone": "green" }] },
+    { "id": "adrenaline_rush", "name": "肾上腺素狂飙", "rarity": "rare", "description": "击杀触发 4.5 秒亢奋：射速 +30%、移速 +25%，解锁战术激光指示器。", "stat_key": "adrenalineOnKill", "delta_or_flag": true, "deltas": [{ "txt": "射速 +30%", "tone": "amber" }, { "txt": "移速 +25%", "tone": "green" }], "mod_unlock": "mod_laser_sight" },
+    { "id": "cryo_rounds", "name": "液氮冷冻弹头", "rarity": "rare", "description": "冷冻弹头：命中敌人减速 45% 持续 3 秒，解锁液氮电磁线圈。", "stat_key": "cryoRounds", "delta_or_flag": true, "deltas": [{ "txt": "减速 45%", "tone": "cyan" }, { "txt": "持续 3.0s", "tone": "cyan" }], "mod_unlock": "mod_cryo_coils", "element_tag": "cryo" },
+    { "id": "tungsten_core", "name": "钨芯穿甲弹", "rarity": "common", "description": "高密穿甲弹芯：全武器基础伤害 +25%，解锁战术激光指示器。", "stat_key": "damageMult", "delta_or_flag": 0.25, "deltas": [{ "txt": "全伤害 +25%", "tone": "amber" }], "mod_unlock": "mod_laser_sight" },
+    { "id": "kevlar_plating", "name": "重型凯夫拉护板", "rarity": "common", "description": "护甲扩容：生命上限 +35、护盾上限 +25 并满充。", "stat_key": "bonusMaxHp", "delta_or_flag": 35, "deltas": [{ "txt": "生命上限 +35", "tone": "green" }, { "txt": "护盾上限 +25", "tone": "cyan" }] },
+    { "id": "hair_trigger", "name": "竞速微动扳机", "rarity": "common", "description": "精密击发组：全武器射速 +22%，后坐力降低 30%，解锁消音制动器。", "stat_key": "fireRateMult", "delta_or_flag": 0.22, "deltas": [{ "txt": "射速 +22%", "tone": "amber" }, { "txt": "后坐力 -30%", "tone": "cyan" }], "mod_unlock": "mod_suppressor" },
+    { "id": "demolition_expert", "name": "重型爆破专家", "rarity": "rare", "description": "榴弹与元素罐爆炸范围与溅射伤害 +45%。", "stat_key": "blastMult", "delta_or_flag": 0.45, "deltas": [{ "txt": "爆炸范围 +45%", "tone": "amber" }, { "txt": "溅射伤害 +45%", "tone": "amber" }] }
+  ],
+  "waves": [
+    { "wave": 1, "sector_id": "sector_orbital_uplinks", "wanted_stars": 1, "has_boss": false, "spawns": [{ "enemy_id": "trooper", "count": 6 }, { "enemy_id": "hound", "count": 4 }, { "enemy_id": "drone", "count": 4 }] },
+    { "wave": 2, "sector_id": "sector_orbital_uplinks", "wanted_stars": 2, "has_boss": false, "spawns": [{ "enemy_id": "trooper", "count": 1 }, { "enemy_id": "hound", "count": 1 }, { "enemy_id": "drone", "count": 1 }, { "enemy_id": "juggernaut", "count": 1 }] },
+    { "wave": 3, "sector_id": "sector_orbital_uplinks", "wanted_stars": 3, "has_boss": true, "spawns": [{ "enemy_id": "valkyrie_boss", "count": 1 }, { "enemy_id": "hound", "count": 2 }, { "enemy_id": "trooper", "count": 2 }] },
+    { "wave": 4, "sector_id": "sector_orbital_uplinks", "wanted_stars": 4, "has_boss": false, "spawns": [{ "enemy_id": "trooper", "count": 3 }, { "enemy_id": "hound", "count": 3 }, { "enemy_id": "drone", "count": 2 }, { "enemy_id": "juggernaut", "count": 2 }] },
+    { "wave": 5, "sector_id": "sector_orbital_uplinks", "wanted_stars": 5, "has_boss": true, "spawns": [{ "enemy_id": "valkyrie_boss", "count": 1 }, { "enemy_id": "juggernaut", "count": 2 }, { "enemy_id": "hound", "count": 3 }] }
+  ],
+  "hud_and_audio": {
+    "minimap": true,
+    "compass": true,
+    "wanted_stars": true,
+    "hitmarker": true,
+    "damage_numbers": true,
+    "kill_feed": true,
+    "web_audio_synth": true,
+    "codex_enabled": true
+  },
+  "verification_contract": {
+    "readonly_telemetry_global": "__FPS_STATE__",
+    "anti_reward_hack_rule": "window.__FPS_STATE__() is strictly read-only telemetry; all state transitions originate from real user/CDP inputs.",
+    "required_vendor_files": [
+      "three.module.min.js",
+      "RoomEnvironment.js",
+      "Pass.js",
+      "EffectComposer.js",
+      "RenderPass.js",
+      "ShaderPass.js",
+      "UnrealBloomPass.js",
+      "OutputPass.js"
+    ]
+  }
+}

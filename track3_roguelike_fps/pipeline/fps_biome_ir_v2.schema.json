@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kimi-3d-synth.local/schemas/fps_biome_ir_v2.schema.json",
+  "title": "Track 3 Multi-Biome Vertical Roguelike FPS IR v2",
+  "description": "Declarative intermediate representation for multi-sector vertical arenas, kinetic mobility, destructible cover, conductive puddles, weapons, mods, enemies, bosses, and deterministic seeded replay.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta",
+    "aesthetic",
+    "sectors",
+    "player",
+    "weapons",
+    "weapon_mods",
+    "enemies",
+    "perks",
+    "waves",
+    "hud_and_audio",
+    "verification_contract"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "meta": {
+      "type": "object",
+      "required": ["id", "title", "subtitle", "theme", "biome_id", "default_seed", "version"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "theme": { "type": "string" },
+        "biome_id": { "type": "string" },
+        "default_seed": { "type": "integer", "minimum": 1 },
+        "version": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "aesthetic": {
+      "type": "object",
+      "required": ["lighting_mood", "sky_palette", "sun_elevation_deg", "sun_azimuth_deg", "fog_density", "weather", "postprocessing", "cliff_palette"],
+      "properties": {
+        "lighting_mood": { "type": "string" },
+        "sky_palette": {
+          "type": "object",
+          "required": ["zenith", "mid_sky", "horizon", "sun_glow", "sunset_bright", "fog"],
+          "properties": {
+            "zenith": { "type": "string" },
+            "mid_sky": { "type": "string" },
+            "horizon": { "type": "string" },
+            "sun_glow": { "type": "string" },
+            "sunset_bright": { "type": "string" },
+            "fog": { "type": "string" }
+          }
+        },
+        "sun_elevation_deg": { "type": "number", "minimum": 8, "maximum": 75 },
+        "sun_azimuth_deg": { "type": "number" },
+        "fog_density": { "type": "number", "minimum": 0.001, "maximum": 0.03 },
+        "weather": {
+          "type": "object",
+          "required": ["rain_enabled", "rain_count", "splash_count", "lightning_enabled", "wind_slant"],
+          "properties": {
+            "rain_enabled": { "type": "boolean" },
+            "rain_count": { "type": "integer", "minimum": 0, "maximum": 4000 },
+            "splash_count": { "type": "integer", "minimum": 0, "maximum": 400 },
+            "lightning_enabled": { "type": "boolean" },
+            "wind_slant": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          }
+        },
+        "postprocessing": {
+          "type": "object",
+          "required": [
+            "use_bloom", "pre_bloom_hdr_sanitizer", "bloom_threshold", "bloom_strength",
+            "max_hdr_luminance", "ssao_enabled", "ssao_strength", "ssr_enabled", "ssr_strength",
+            "godrays_enabled", "godrays_strength"
+          ],
+          "properties": {
+            "use_bloom": { "type": "boolean" },
+            "pre_bloom_hdr_sanitizer": { "type": "boolean" },
+            "bloom_threshold": { "type": "number" },
+            "bloom_strength": { "type": "number" },
+            "max_hdr_luminance": { "type": "number" },
+            "ssao_enabled": { "type": "boolean" },
+            "ssao_strength": { "type": "number" },
+            "ssr_enabled": { "type": "boolean" },
+            "ssr_strength": { "type": "number" },
+            "godrays_enabled": { "type": "boolean" },
+            "godrays_strength": { "type": "number" }
+          }
+        },
+        "cliff_palette": {
+          "type": "object",
+          "required": ["low_hex", "high_hex", "ocean_enabled", "ocean_hex"],
+          "properties": {
+            "low_hex": { "type": "string" },
+            "high_hex": { "type": "string" },
+            "ocean_enabled": { "type": "boolean" },
+            "ocean_hex": { "type": "string" }
+          }
+        }
+      }
+    },
+    "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "sector_num", "name", "biome_archetype", "bounds", "player_spawn",
+          "atmosphere_override", "obstacles", "platforms", "ramps", "jump_pads",
+          "grapple_anchors", "destructibles", "puddles", "hazards", "relays", "pickups",
+          "extraction_gate"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "sector_num": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "name": { "type": "string" },
+          "biome_archetype": { "type": "string" },
+          "bounds": {
+            "type": "object",
+            "required": ["min_x", "max_x", "min_z", "max_z", "floor_y", "wall_height"],
+            "properties": {
+              "min_x": { "type": "number" },
+              "max_x": { "type": "number" },
+              "min_z": { "type": "number" },
+              "max_z": { "type": "number" },
+              "floor_y": { "type": "number", "minimum": 0 },
+              "ceiling_y": { "type": ["number", "null"] },
+              "wall_height": { "type": "number", "minimum": 1 }
+            }
+          },
+          "player_spawn": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "atmosphere_override": {
+            "type": "object",
+            "required": ["indoor_enclosed"],
+            "properties": {
+              "fog_color": { "type": "string" },
+              "fog_density": { "type": "number" },
+              "ambient_color": { "type": "string" },
+              "ground_color": { "type": "string" },
+              "key_light_color": { "type": "string" },
+              "key_light_intensity": { "type": "number" },
+              "indoor_enclosed": { "type": "boolean" }
+            }
+          },
+          "obstacles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "center", "size", "collidable", "walkable_top", "color"],
+              "properties": {
+                "id": { "type": "string" },
+                "kind": { "type": "string" },
+                "center": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "size": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "collidable": { "type": "boolean" },
+                "walkable_top": { "type": "boolean" },
+                "color": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "min_x", "max_x", "min_z", "max_z", "top_y", "thickness", "color"],
+              "properties": {
+                "id": { "type": "string" },
+                "kind": { "type": "string", "enum": ["catwalk", "gantry", "roof", "helipad", "bridge"] },
+                "min_x": { "type": "number" },
+                "max_x": { "type": "number" },
+                "min_z": { "type": "number" },
+                "max_z": { "type": "number" },
+                "top_y": { "type": "number" },
+                "thickness": { "type": "number", "minimum": 0.1 },
+                "guardrails": { "type": "boolean" },
+                "color": { "type": "string" }
+              }
+            }
+          },
+          "ramps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "min_x", "max_x", "min_z", "max_z", "axis", "dir", "y0", "y1", "thickness", "color"],
+              "properties": {
+                "id": { "type": "string" },
+                "kind": { "type": "string", "enum": ["stairs", "ramp"] },
+                "min_x": { "type": "number" },
+                "max_x": { "type": "number" },
+                "min_z": { "type": "number" },
+                "max_z": { "type": "number" },
+                "axis": { "type": "string", "enum": ["x", "z"] },
+                "dir": { "type": "integer", "enum": [-1, 1] },
+                "y0": { "type": "number" },
+                "y1": { "type": "number" },
+                "thickness": { "type": "number" },
+                "steps": { "type": "integer", "minimum": 2 },
+                "color": { "type": "string" }
+              }
+            }
+          },
+          "jump_pads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "pos", "radius", "boost_vy", "color"],
+              "properties": {
+                "id": { "type": "string" },
+                "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "radius": { "type": "number" },
+                "boost_vy": { "type": "number" },
+                "boost_forward": { "type": "number" },
+                "color": { "type": "string" }
+              }
+            }
+          },
+          "grapple_anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "pos", "range_max"],
+              "properties": {
+                "id": { "type": "string" },
+                "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "label": { "type": "string" },
+                "range_max": { "type": "number" }
+              }
+            }
+          },
+          "destructibles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "pos", "size", "hp"],
+              "properties": {
+                "id": { "type": "string" },
+                "kind": {
+                  "type": "string",
+                  "enum": ["concrete_barrier", "hangar_glass", "explosive_canister", "cryo_canister", "plasma_canister"]
+                },
+                "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "size": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "hp": { "type": "number" },
+                "blast_radius": { "type": "number" },
+                "blast_damage": { "type": "number" },
+                "element": { "type": "string", "enum": ["kinetic", "fire", "cryo", "emp", "plasma"] },
+                "color": { "type": "string" }
+              }
+            }
+          },
+          "puddles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "shape", "x", "z", "y", "rx", "rz", "roughness", "conductive"],
+              "properties": {
+                "id": { "type": "string" },
+                "shape": { "type": "string", "enum": ["ellipse", "rect"] },
+                "x": { "type": "number" },
+                "z": { "type": "number" },
+                "y": { "type": "number" },
+                "rx": { "type": "number" },
+                "rz": { "type": "number" },
+                "roughness": { "type": "number" },
+                "conductive": { "type": "boolean" }
+              }
+            }
+          },
+          "hazards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "p0", "p1", "damage_per_sec"],
+              "properties": {
+                "id": { "type": "string" },
+                "kind": { "type": "string", "enum": ["laser_tripgrid", "coolant_channel", "arc_pylon"] },
+                "p0": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "p1": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "damage_per_sec": { "type": "number" },
+                "period_sec": { "type": "number" },
+                "active_duty": { "type": "number" }
+              }
+            }
+          },
+          "relays": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "pos", "hp"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "hp": { "type": "number" }
+              }
+            }
+          },
+          "pickups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "pos", "amount", "respawn_sec"],
+              "properties": {
+                "id": { "type": "string" },
+                "kind": { "type": "string", "enum": ["medkit", "ammo", "shield_cell"] },
+                "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "amount": { "type": "number" },
+                "respawn_sec": { "type": "number" }
+              }
+            }
+          },
+          "extraction_gate": {
+            "type": "object",
+            "required": ["id", "target_sector_id", "pos", "radius", "unlock_rule"],
+            "properties": {
+              "id": { "type": "string" },
+              "target_sector_id": { "type": ["string", "null"] },
+              "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "radius": { "type": "number" },
+              "unlock_rule": { "type": "string", "enum": ["wave_clear", "relays_or_wave", "always_open"] }
+            }
+          }
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "required": [
+        "radius", "height", "eye_height", "crouch_height", "walk_speed", "sprint_speed",
+        "slide_speed", "slide_duration", "dash_speed", "dash_duration", "dash_cooldown",
+        "grapple_speed", "grapple_range", "tactical_cooldown", "parry_window", "parry_cooldown",
+        "jump_velocity", "gravity", "max_hp", "max_shield", "shield_regen_delay",
+        "shield_regen_rate", "max_pitch_rad", "mouse_sens"
+      ],
+      "properties": {
+        "radius": { "type": "number" },
+        "height": { "type": "number" },
+        "eye_height": { "type": "number" },
+        "crouch_height": { "type": "number" },
+        "walk_speed": { "type": "number" },
+        "sprint_speed": { "type": "number" },
+        "slide_speed": { "type": "number" },
+        "slide_duration": { "type": "number" },
+        "dash_speed": { "type": "number" },
+        "dash_duration": { "type": "number" },
+        "dash_cooldown": { "type": "number" },
+        "grapple_speed": { "type": "number" },
+        "grapple_range": { "type": "number" },
+        "tactical_cooldown": { "type": "number" },
+        "parry_window": { "type": "number" },
+        "parry_cooldown": { "type": "number" },
+        "jump_velocity": { "type": "number" },
+        "gravity": { "type": "number" },
+        "max_hp": { "type": "number" },
+        "max_shield": { "type": "number" },
+        "shield_regen_delay": { "type": "number" },
+        "shield_regen_rate": { "type": "number" },
+        "max_pitch_rad": { "type": "number", "maximum": 1.52 },
+        "mouse_sens": { "type": "number" }
+      }
+    },
+    "weapons": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "slot", "id", "name", "fire_mode", "damage", "headshot_mult",
+          "rpm", "mag_size", "reserve_max", "reload_sec", "pellets",
+          "spread_deg", "recoil_kick", "ads_fov", "projectile_type",
+          "muzzle_pos", "element_default", "pip_scope_supported"
+        ],
+        "properties": {
+          "slot": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "fire_mode": { "type": "string", "enum": ["auto", "pump", "bolt", "launcher"] },
+          "damage": { "type": "number" },
+          "headshot_mult": { "type": "number" },
+          "rpm": { "type": "number" },
+          "mag_size": { "type": "integer" },
+          "reserve_max": { "type": "integer" },
+          "reload_sec": { "type": "number" },
+          "pellets": { "type": "integer", "minimum": 1 },
+          "spread_deg": { "type": "number" },
+          "recoil_kick": { "type": "number" },
+          "ads_fov": { "type": "number" },
+          "projectile_type": { "type": "string", "enum": ["hitscan", "rail", "grenade"] },
+          "splash_radius": { "type": "number" },
+          "color": { "type": "string" },
+          "muzzle_pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "element_default": { "type": "string" },
+          "pip_scope_supported": { "type": "boolean" },
+          "attachments_supported": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "weapon_mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "slot_target", "attach_point", "mesh_kind", "stat_deltas"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "slot_target": { "type": ["integer", "string"] },
+          "attach_point": { "type": "string", "enum": ["muzzle", "mag", "barrel", "optic", "underbarrel"] },
+          "mesh_kind": { "type": "string" },
+          "stat_deltas": { "type": "object" },
+          "element_override": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "enemies": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "is_boss", "role", "hp", "speed", "radius", "height", "hover_altitude", "damage", "fire_interval_sec", "score_value"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "is_boss": { "type": "boolean" },
+          "role": { "type": "string", "enum": ["suppress", "flank", "spot_shield", "breach", "boss"] },
+          "hp": { "type": "number" },
+          "speed": { "type": "number" },
+          "radius": { "type": "number" },
+          "height": { "type": "number" },
+          "hover_altitude": { "type": "number" },
+          "damage": { "type": "number" },
+          "fire_interval_sec": { "type": "number" },
+          "score_value": { "type": "integer" },
+          "weakpoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "hp_ratio", "offset", "radius", "disables_attack"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "hp_ratio": { "type": "number" },
+                "offset": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "radius": { "type": "number" },
+                "disables_attack": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "perks": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "rarity", "description", "stat_key", "delta_or_flag", "deltas"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "rarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+          "description": { "type": "string" },
+          "stat_key": { "type": "string" },
+          "delta_or_flag": {},
+          "deltas": { "type": "array" },
+          "mod_unlock": { "type": ["string", "null"] },
+          "element_tag": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "waves": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["wave", "wanted_stars", "has_boss", "spawns"],
+        "properties": {
+          "wave": { "type": "integer", "minimum": 1 },
+          "sector_id": { "type": "string" },
+          "wanted_stars": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "has_boss": { "type": "boolean" },
+          "spawns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["enemy_id", "count"],
+              "properties": {
+                "enemy_id": { "type": "string" },
+                "count": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hud_and_audio": {
+      "type": "object",
+      "required": ["minimap", "compass", "wanted_stars", "hitmarker", "damage_numbers", "kill_feed", "web_audio_synth", "codex_enabled"],
+      "properties": {
+        "minimap": { "type": "boolean" },
+        "compass": { "type": "boolean" },
+        "wanted_stars": { "type": "boolean" },
+        "hitmarker": { "type": "boolean" },
+        "damage_numbers": { "type": "boolean" },
+        "kill_feed": { "type": "boolean" },
+        "web_audio_synth": { "type": "boolean" },
+        "codex_enabled": { "type": "boolean" }
+      }
+    },
+    "verification_contract": {
+      "type": "object",
+      "required": ["readonly_telemetry_global", "anti_reward_hack_rule", "required_vendor_files"],
+      "properties": {
+        "readonly_telemetry_global": { "type": "string", "const": "__FPS_STATE__" },
+        "anti_reward_hack_rule": { "type": "string" },
+        "required_vendor_files": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
