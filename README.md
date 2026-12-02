@@ -71,7 +71,7 @@ roguelike-3d-fps/
 ```bash
 # 1. Recompile any biome from Biome-IR v2 (add --standalone for file:/// bundle)
 python track3_roguelike_fps/pipeline/fps_biome_compiler_v2.py \
-  --biome track3_roguelike_fps/pipeline/biomes/coastal_airbase.json \
+  --biome track3_roguelike_fps/pipeline/biomes/omni_breach_3sector.json \
   --out _tmp_eval/coastal_rebuild.html
 
 # 2. Run external 4-Tier 3-biome automated playtest evaluation

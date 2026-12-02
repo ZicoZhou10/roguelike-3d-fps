@@ -50,7 +50,7 @@
 ```bash
 # 1. 从 Biome IR 重新编译战区（加 --standalone 可生成双击 file:/// 版本）
 python track3_roguelike_fps/pipeline/fps_biome_compiler_v2.py \
-  --biome track3_roguelike_fps/pipeline/biomes/coastal_airbase.json \
+  --biome track3_roguelike_fps/pipeline/biomes/omni_breach_3sector.json \
   --out _tmp_eval/coastal_rebuild.html
 
 # 2. 运行 R2 4-Tier 三生态外部游玩评测
