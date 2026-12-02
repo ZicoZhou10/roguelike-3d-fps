@@ -41,7 +41,7 @@ Core systems: dash / crouch-slide / grapple / melee parry, **True Dual-Render 3D
 | **Visual Contrast & Dual-Render PiP Scope** | Min enemy silhouette contrast `delta_l = 36.79` · Optic/FLIR mode diff `0.2515` |
 | **Deterministic Replay & RL Trajectories** | Mulberry32 `1337 === 1337 !== 1338` verified · **`6 / 6` episodes / `1,510` frames (`100% parityOk`)** |
 | **3-Way AB/BA Blind Arena** | **`35.50 / 40` (`8W-0L-0T` isolated dual-subagent AB/BA blind arena; see [`blind_arena_summary_r2.md`](track3_roguelike_fps/eval/blind_arena_summary_r2.md))** vs R1 `v9` (`32.50`) & single-shot `v0` (`12.50`) |
-| **Synthetic Training Dataset** | [`track3_fps_dataset.jsonl`](track3_roguelike_fps/data/track3_fps_dataset.jsonl) (**`45` records · `10.61 MB`**, SFT / Agentic RSI / DPO / RLVR) |
+| **Synthetic Training Dataset** | [`track3_fps_dataset.jsonl`](track3_roguelike_fps/data/track3_fps_dataset.jsonl) (**`45` records · `10.61 MB`**, SFT / Agentic RSI / DPO / RLVR; includes negative trajectories and 10 legacy R1 RLVR metadata rows referencing archived iteration paths) |
 
 ---
 

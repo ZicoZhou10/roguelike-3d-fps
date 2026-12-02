@@ -41,7 +41,7 @@
 | **视觉对比度与 PiP 瞄具** | 最低敌军轮廓对比度 `delta_l = 36.79` · 光学/FLIR 切换帧差 `0.2515` |
 | **确定性重放与 RL 轨迹** | Mulberry32 `1337 === 1337 !== 1338` 校验通过 · **`6 / 6` 轨迹共 `1,510` 帧（100% `parityOk`）** |
 | **3-Way AB/BA 独立盲评** | **`35.50 / 40`（隔离双子评委 AB/BA 盲评 `8W-0L-0T`，详见 [`blind_arena_summary_r2.md`](track3_roguelike_fps/eval/blind_arena_summary_r2.md)）**，胜过 R1 终版 `v9`（`32.50`）与 `v0` 单轮基线（`12.50`） |
-| **合成训练数据** | [`track3_fps_dataset.jsonl`](track3_roguelike_fps/data/track3_fps_dataset.jsonl)（**`45` 条 · `10.61 MB`**，覆盖 SFT / Agent RSI / DPO / RLVR） |
+| **合成训练数据** | [`track3_fps_dataset.jsonl`](track3_roguelike_fps/data/track3_fps_dataset.jsonl)（**`45` 条 · `10.61 MB`**，覆盖 SFT / Agent RSI / DPO / RLVR，含正负例及 10 条归档迭代路径元数据） |
 
 ---
 
